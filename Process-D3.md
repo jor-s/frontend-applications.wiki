@@ -4,9 +4,9 @@ In this page I will explain how I used D3 for my datavisualisation. The reason t
 
 ### Table of contents
 1. [Process D3](#Process-D3)
-2. [Using enter()](#Using-enter())
-2. [Updating the dataviz](#Updating-the-dataviz)
-2. [Using exit()](#Using-Exit())
+2. [Using enter()](#Using-enter)
+2. [Updating the dataviz](#updating-my-dataviz)
+2. [Using exit()](#using-Exit)
 2. [Problems](#One-big-and-small-problem-I-could-not-solve)
 2. [Reflection](#Reflection)
 
