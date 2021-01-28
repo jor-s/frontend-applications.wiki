@@ -137,6 +137,10 @@ And of course was it very nice that I could use the data whenever I wanted to.
 
 When I am looking back at the previous weeks, I think I spent most time on cleaning my data. At second place comes making the dataviz and at last working in React. In the early weeks I spent too much time on trying to clean the data and coming up with a new concept. I shouldn't have tried to come up with too complex of a concept and just gone with something achievable within two weeks. I am sometimes too stubborn and want to find something out myself. I should've asked help earlier and didn't really do that. In the end I am mostly proud at the data cleaning since I saw myself improve greatly. If I take a look at my dataviz, I wanted to solve all the problems it had but I just didn't have enough time and had to start working on React. I got my concept working on React but I wanted to go a deeper and learn more of the framework. All in all I am satisfied with the work I have done but next time I just should ask earlier for some help. 
 
+### Hooks
+
+I also learned of Hooks. I used the useEffect() Hook. By using useEffect, you tell React that your code has to do something after rendering. 
+
 ### Reference list
 
 Isaiah, A. (2018, July 31). How to troubleshoot React errors. Pusher Blog. [https://blog.pusher.com/troubleshoot-react-errors/](https://blog.pusher.com/troubleshoot-react-errors/)
