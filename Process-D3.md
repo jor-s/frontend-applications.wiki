@@ -2,6 +2,14 @@
 
 In this page I will explain how I used D3 for my datavisualisation. The reason that I don't have a separate D3 explanation page is that I want to explain D3 on the go while I am showing you my process. 
 
+### Table of contents
+1. [Process D3](#Process-D3)
+2. [Using enter()](#Using-enter)
+2. [Updating the dataviz](#updating-my-dataviz)
+2. [Using exit()](#using-Exit)
+2. [Problems](#One-big-and-small-problem-I-could-not-solve)
+2. [Reflection](#Reflection)
+
 # Process D3
 
 ## What is D3?
@@ -100,7 +108,7 @@ The other two provinces look almost the same, only the calculation of the data i
 
 With exit() you want to remove any unnessecary elements followed by using .remove(). I had some problems with exit() and will explain that below.
 
-### One big and small problem I couldn't solve
+### One big and small problem I could not solve
 
 It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything. Aside from not deleting tags after updating, the dataviz works fine. I kind of got the exit() working but eventually I had problems with positioning the bars and axes. Since there was no margin for the dataviz, the Y-axis didn't display its ticks while it had them. I could get the axes eventually right, but I couldn't find a way to fix thi
 
