@@ -139,7 +139,7 @@ When I am looking back at the previous weeks, I think I spent most time on clean
 
 ### Hooks
 
-I also learned of Hooks. I used the useEffect() Hook. By using useEffect, you tell React that your code has to do something after rendering. 
+I also learned of Hooks. I used the useEffect Hook. By using useEffect, you tell React that your code has to do something after rendering. In the above text there was a way to only execute useEffect once but I couldn't get it working. 
 
 ### Reference list
 
