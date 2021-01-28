@@ -2,6 +2,10 @@
 
 In this page I will explain how I used D3 for my datavisualisation. The reason that I don't have a separate D3 explanation page is that I want to explain D3 on the go while I am showing you my process. 
 
+### Table of contents
+1. [Process D3](#Process-D3)
+2. [Reflection](#Reflection)
+
 # Process D3
 
 ## What is D3?
