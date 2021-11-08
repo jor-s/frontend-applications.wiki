@@ -26,7 +26,6 @@ If you want to make charts and graphs, the best way is to make use of SVG's. D3 
 
 ![SVG vs pixel-based image](img/svg-vs-png.png)
 
-
 One downside of using SVG's is that they use CPU power to calculate the scaling of their image. If you make use of a lot of SVG's it might slow down your PC when you are resizing them.
 
 
@@ -55,7 +54,7 @@ D3 works in a pattern. Enter() phase, then the update phase and at last the exit
 
 When you select the data you want to use, you set up the connection between the data and visual domain.
 
-![https://i.imgur.com/NRPZQIu.png](https://i.imgur.com/NRPZQIu.png)
+![Enter, update and exit pattern in a photo]](img/working-d3.png)
 
 ## Using enter()
 
