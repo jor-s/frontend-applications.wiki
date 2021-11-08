@@ -61,6 +61,16 @@ When you select the data you want to use, you set up the connection between the 
 
 What enter() does, is return the new data you have selected. It creates the initial join of data to elements. One example here from [d3.js](https://d3js.org/): 
 
+```js
+d3.select("body")
+  .selectAll("p")
+  .data([4, 8, 15, 16, 23, 42])
+  .enter().append("p")
+    .text(function(d) { return "I’m number " + d + "!"; });
+```
+
+You first select the elements you want to send the data to by making use of `.selectAll`. With `.data` you load the data you want to use. Next up is the `.enter()` function. If you have not enough `p` elements, with `enter()` you create enough elements until every piece of data is paired with a HTML element.
+
 Since my dataviz is a bar chart that consists out of 3 different states, I wanted to enter() my bars for all three versions.
 
 ```jsx
@@ -86,7 +96,9 @@ drawBars is a function that has two parameters: container and data. In this case
 
 ## Updating my dataviz
 
-After you have entered your data, the next step is to choose which elements you want to update. For example, in my code I want to update the bars and axes. In the second parameter of drawBars you give the data and the data D3 has to update to. For example if the dropdown menu value is 'total' you get:
+After you have entered your data, the next step is to choose which elements you want to update. By making use of the `update()` function, you select existing elements 
+
+In my code I want to update the bars and axes. In the second parameter of drawBars you give the data and the data D3 has to update to. For example if the dropdown menu value is 'total' you get:
 
 ```jsx
     if (selectedChoice === 'total') {
