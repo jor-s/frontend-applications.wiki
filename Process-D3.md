@@ -20,9 +20,9 @@ First of all, I want to shortly explain what D3 is:
 
 With D3, you can visualize data in any way you want. You feed it data and it is your choice how you want to make your dataviz. The biggest upside of using D3 is that it renders elements in the form of SVG. 
 
-SVG stands for Scalable Vector Graphics. If you use an SVG, you get images that can scale up to any resolution. A SVG contains data that makes sure that you can resize it however you want. 
+SVG stands for Scalable Vector Graphics. If you use an SVG, you get images that can scale up to any resolution. A SVG contains data that makes sure that you can resize it however you want. SVG's files are written in XML, that's a markup language to store data about the SVG. The code tells the SVG what shapes, colours and text it contains.
 
-If you want to make charts and graphs, the best way is to make use of SVG's. D3 makes it possible to render charts and graphs in the form of SVG's. Another cool thing is that you can style SVG's while you can't restyle pixel-based pictures. Resizing isn't possible as well. The more you zoom in on pixel-based pictures, the more pixelated it becomes while SVg's stay hairsharp.
+If you want to make charts and graphs, the best way is to make use of SVG's. D3 makes it possible to render charts and graphs in the form of SVG's. Another cool thing is that you can style SVG's while you can't restyle pixel-based pictures. Resizing isn't possible as well. The more you zoom in on pixel-based pictures, the more pixelated it becomes while SVG's stay hairsharp.
 
 ![SVG vs pixel-based image](img/svg-vs-png.png)
 
@@ -171,3 +171,5 @@ Smith, A. (2019, June 21). d3js - enter(), update() and exit(). [Bl.Ocks.Org](ht
 React calling a method on load only once. (2019, September 25). Stack Overflow. [https://stackoverflow.com/questions/58101018/react-calling-a-method-on-load-only-once](https://stackoverflow.com/questions/58101018/react-calling-a-method-on-load-only-once)
 
 Satyanarayan, A. (2020, 2 maart). Introduction to D3. Observable HQ. Geraadpleegd op 8 november 2021, van https://observablehq.com/@mitvis/introduction-to-d3
+
+Juviler, J. (2021, 2 november). SVG Files: What They Are and How to Make One. Hubspot. Geraadpleegd op 8 november 2021, van https://blog.hubspot.com/website/what-is-an-svg-file
