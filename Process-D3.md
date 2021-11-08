@@ -10,13 +10,43 @@ In this page I will explain how I used D3 for my datavisualisation. The reason t
 2. [Problems](#One-big-and-small-problem-I-could-not-solve)
 2. [Reflection](#Reflection)
 
-# Process D3
-
 ## What is D3?
 
 First of all, I want to shortly explain what D3 is:
 
 > D3.js is a JavaScript library for manipulating documents based on data. D3 helps you bring data to life using HTML, SVG, and CSS. D3’s emphasis on web standards gives you the full capabilities of modern browsers without tying yourself to a proprietary framework, combining powerful visualization components and a data-driven approach to DOM manipulation. (Bostock, n.d.)
+
+## SVG vs pixel-based pictures
+
+With D3, you can visualize data in any way you want. You feed it data and it is your choice how you want to make your dataviz. The biggest upside of using D3 is that it renders elements in the form of SVG. 
+
+SVG stands for Scalable Vector Graphics. If you use an SVG, you get images that can scale up to any resolution. A SVG contains data that makes sure that you can resize it however you want. 
+
+If you want to make charts and graphs, the best way is to make use of SVG's. D3 makes it possible to render charts and graphs in the form of SVG's. Another cool thing is that you can style SVG's while you can't restyle pixel-based pictures. Resizing isn't possible as well. The more you zoom in on pixel-based pictures, the more pixelated it becomes while SVg's stay hairsharp.
+
+One downside of using SVG's is that they use CPU power to calculate the scaling of their image. If you make use of a lot of SVG's it might slow down your PC when you are resizing them.
+
+
+
+## Selecting elements in the HTML
+
+Usually you would style and select elements like this in your Javascript:
+
+```js 
+var paragraphs = document.getElementsByTagName("p");
+for (var i = 0; i < paragraphs.length; i++) {
+  var paragraph = paragraphs.item(i);
+  paragraph.style.setProperty("color", "blue", null);
+}
+```
+
+With D3 you can do this in a quicker and more readable way. 
+
+```js
+d3.selectAll("p").style("color", "blue");
+```
+The nice thing of this is that you are able to chain your functions. This complements a more readable line of code.
+
 
 D3 works in a pattern. Enter() phase, then the update phase and at last the exit().
 
@@ -136,3 +166,5 @@ Bostock, M. (n.d.). D3.js - Data-Driven Documents. D3.Js. Retrieved 27 January 2
 Smith, A. (2019, June 21). d3js - enter(), update() and exit(). [Bl.Ocks.Org](http://bl.ocks.org/). [http://bl.ocks.org/alansmithy/e984477a741bc56db5a5](http://bl.ocks.org/alansmithy/e984477a741bc56db5a5)
 
 React calling a method on load only once. (2019, September 25). Stack Overflow. [https://stackoverflow.com/questions/58101018/react-calling-a-method-on-load-only-once](https://stackoverflow.com/questions/58101018/react-calling-a-method-on-load-only-once)
+
+Satyanarayan, A. (2020, 2 maart). Introduction to D3. Observable HQ. Geraadpleegd op 8 november 2021, van https://observablehq.com/@mitvis/introduction-to-d3
