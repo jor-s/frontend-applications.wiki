@@ -30,7 +30,7 @@ One downside of using SVG's is that they use CPU power to calculate the scaling 
 
 
 
-## Selecting elements in the HTML
+## Selecting elements in the HTML with D3
 
 Usually you would style and select elements like this in your Javascript:
 
@@ -59,7 +59,9 @@ When you select the data you want to use, you set up the connection between the 
 
 ## Using enter()
 
-What enter() does, is return the new data you have selected. It creates the initial join of data to elements. Since my dataviz is a bar chart that consists out of 3 different states, I wanted to enter() my bars for all three versions.
+What enter() does, is return the new data you have selected. It creates the initial join of data to elements. One example here from [d3.js](https://d3js.org/): 
+
+Since my dataviz is a bar chart that consists out of 3 different states, I wanted to enter() my bars for all three versions.
 
 ```jsx
 function drawBars(container, data) {
