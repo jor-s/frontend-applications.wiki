@@ -24,6 +24,9 @@ SVG stands for Scalable Vector Graphics. If you use an SVG, you get images that 
 
 If you want to make charts and graphs, the best way is to make use of SVG's. D3 makes it possible to render charts and graphs in the form of SVG's. Another cool thing is that you can style SVG's while you can't restyle pixel-based pictures. Resizing isn't possible as well. The more you zoom in on pixel-based pictures, the more pixelated it becomes while SVg's stay hairsharp.
 
+![SVG vs pixel-based image](../img/svg-vs-png.png)
+
+
 One downside of using SVG's is that they use CPU power to calculate the scaling of their image. If you make use of a lot of SVG's it might slow down your PC when you are resizing them.
 
 
