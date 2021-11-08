@@ -55,6 +55,7 @@ D3 works in a pattern. Enter() phase, then the update phase and at last the exit
 When you select the data you want to use, you set up the connection between the data and visual domain.
 
 ![Enter, update and exit pattern in a photo](img/working-d3.png)
+*https://observablehq.com/@mitvis/introduction-to-d3*
 
 ## Using enter()
 
