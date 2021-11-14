@@ -1,14 +1,25 @@
-# Process D3
-
-In this page I will explain how I used D3 for my datavisualisation. The reason that I don't have a separate D3 explanation page is that I want to explain D3 on the go while I am showing you my process. 
-
+# 📊Process D3
 ### Table of contents
-1. [Process D3](#Process-D3)
-2. [Using enter()](#Using-enter)
-2. [Updating the dataviz](#updating-my-dataviz)
-2. [Using exit()](#using-Exit)
-2. [Problems](#One-big-and-small-problem-I-could-not-solve)
-2. [Reflection](#Reflection)
+
+- [📊Process D3](#process-d3)
+    - [Table of contents](#table-of-contents)
+  - [What is D3?](#what-is-d3)
+  - [SVG vs pixel-based pictures](#svg-vs-pixel-based-pictures)
+  - [Selecting elements in the HTML with D3](#selecting-elements-in-the-html-with-d3)
+- [Enter(), update(), exit()](#enter-update-exit)
+- [Making my barchart](#making-my-barchart)
+  - [Step 1: Fetching my data from my Github gist.](#step-1-fetching-my-data-from-my-github-gist)
+  - [Step 2: Setting up the barchart](#step-2-setting-up-the-barchart)
+    - [Declaring some variables](#declaring-some-variables)
+    - [scaleBand() and scaleLinear()](#scaleband-and-scalelinear)
+    - [Selecting my HTML tag with D3](#selecting-my-html-tag-with-d3)
+  - [Step 3: Creating margins for my barchart](#step-3-creating-margins-for-my-barchart)
+  - [Step 4 Initialising the axes](#step-4-initialising-the-axes)
+  - [Step 5: Rendering the bars](#step-5-rendering-the-bars)
+- [One big and small problem I could not solve](#one-big-and-small-problem-i-could-not-solve)
+- [Reflection](#reflection)
+- [Reflection resit](#reflection-resit)
+    - [Reference list](#reference-list)
 
 ## What is D3?
 
@@ -27,7 +38,6 @@ If you want to make charts and graphs, the best way is to make use of SVG's. D3 
 ![SVG vs pixel-based image](img/svg-vs-png.png)
 
 One downside of using SVG's is that they use CPU power to calculate the scaling of their image. If you make use of a lot of SVG's it might slow down your PC when you are resizing them.
-
 
 
 ## Selecting elements in the HTML with D3
@@ -49,81 +59,217 @@ d3.selectAll("p").style("color", "blue");
 ```
 The nice thing of this is that you are able to chain your functions. This complements a more readable line of code.
 
+# Enter(), update(), exit()
 
 D3 works in a pattern. Enter() phase, then the update phase and at last the exit().
 
 When you select the data you want to use, you set up the connection between the data and visual domain.
 
+TODO:FIX BASIC EXPLANATION FOR ENTER UPDATE AND EXIT
+
 ![Enter, update and exit pattern in a photo](img/working-d3.png)
 *https://observablehq.com/@mitvis/introduction-to-d3*
 
-## Using enter()
+different.
+# Making my barchart
 
-What enter() does, is return the new data you have selected. It creates the initial join of data to elements. One example here from [d3.js](https://d3js.org/): 
+## Step 1: Fetching my data from my Github gist.
+
+Before I am able to show my bars I first have to fetch my data from the internet. Since I use React as my Javascript framework I made use of useStates. This way I can store my data and use it everywhere. If there is no data in `data`, `getData()` will run.
 
 ```js
-d3.select("body")
-  .selectAll("p")
-  .data([4, 8, 15, 16, 23, 42])
-  .enter().append("p")
-    .text(function(d) { return "I’m number " + d + "!"; });
-```
+const url = 'https://gist.githubusercontent.com/sahitj001/26850a99179af9f089a879f00cc7daad/raw/d276697fc13e60c07f2bec4078da9148f74dcf79/parkingData.json'
 
-You first select the elements you want to send the data to by making use of `.selectAll`. With `.data` you load the data you want to use. Next up is the `.enter()` function. If you have not enough `p` elements, with `enter()` you create enough elements until every piece of data is paired with a HTML element.
-
-Since my dataviz is a bar chart that consists out of 3 different states, I wanted to enter() my bars for all three versions.
-
-```jsx
-function drawBars(container, data) {
-    const theBars = container
-      .selectAll('.bar')
-      .data(data)
-
-    theBars.enter()
-      .append('rect')
-      .attr("fill", "white")
-      .attr('class', 'bar')
-      .attr('x', d => x(d.key))
-      .attr('y', d => y(d.value))
-      .attr('width', x.bandwidth())
-      .attr('height', d => sizes.height - y(d.value))
-      .on('mouseover', handleMouseOver)
-      .on('mouseout', handleMouseOut)
-  }
-```
-
-drawBars is a function that has two parameters: container and data. In this case the container is the selected tag in the HTML so that D3 knows where to draw the bars. 
-
-## Updating my dataviz
-
-After you have entered your data, the next step is to choose which elements you want to update. By making use of the `update()` function, you select existing elements 
-
-In my code I want to update the bars and axes. In the second parameter of drawBars you give the data and the data D3 has to update to. For example if the dropdown menu value is 'total' you get:
-
-```jsx
-    if (selectedChoice === 'total') {
-      initScales(totalPerProvince())
-      drawBars(container, totalPerProvince())
+const [data, setData] = useState([])
+useEffect(() => {
+  // fetching the data from github
+  const getData = async () => {
+    try {
+      const data = await d3.json(url)
+      setData(data)
+    } catch (error) {
+      console.log(error)
     }
+  }
+  // when component has been mounted, useEffect will run once. Although, every time there is a change on the page, useEffect will run once more and then also keep fetching data.
+  // the if statement is here so that useEffect won't keep re-fetching the data from github
+  if (data.length === 0) {
+    getData()
+  }
+})
 ```
 
-totalPerProvince looks like:
+## Step 2: Setting up the barchart
 
-```jsx
+### Declaring some variables
+The first part of the second step is to declare variables I am going to use.
+
+```js
+let svg 
+let container
+
+const x = d3.scaleBand()
+const y = d3.scaleLinear()
+```
+
+I will be using svg and container globally. `x` and `y` are being declared as scaleBand and scaleLinear pure out of convenience, since they will literally be the x- and y-axis of my barchart.
+
+The reason that I made use of `let`, is because I don't need to assign a value to the variable. That will happen later. If I would use a const, it will require an initialization value. I will be using this variable later on in the code but for now it will stay empty.
+
+### scaleBand() and scaleLinear()
+> Band scales are convenient for charts with an ordinal or categorical dimension. -ObservableHQ
+
+Since a bar chart contains categories, a scale band is nessecary for my datavisualisation. The band scale is used for the horizontal axis.
+
+> d3.scaleLinear constructs creates a scale with a linear relationship between input and output.
+
+What scaleLinear does, is it creates the 'length' of the bars. Scalelinear will be used for my vertical axis.
+
+Both scaleBand and scaleLinear make use of a domain and range. Since my dataset is about capacity per province, the X axis will contain the name of the provinces as domain and the Y axis has the number of parking garages.
+
+Range is used to define which data will be rendered. I want to render all my data, so I make sure that every piece of my data is selected in my range.
+
+See this example from [ObservableHQ](https://observablehq.com/@d3/d3-scaleband):
+
+![scaleband example](img/scaleband.png)
+
+```js
+//I'm using rangeRound, because I want whole parking garages, not 0.5 garage.
+    x.rangeRound([0, sizes.width])
+    y.rangeRound([sizes.height, 0])
+```
+
+The coordinates in the Y axis are flipped, because we render the datavis in a SVG. This means that the coordinates are flipped and that the you set the max value at the start of your range. The data will flip automatically when rendering the datavis.
+
+### Selecting my HTML tag with D3
+In my HTML I created a SVG element with an id named `svg`. The way D3 works is that you select or create a HTML element and within that element you make your barchart. 
+
+```js
+//selecting the SVG tag in the HTML
+svg = d3.select('#svg')
+//give the container a width and height
+.attr('width', 1000)
+.attr('height', 900);
+```
+
+I immediately give it a width and height so that I can create some space for my barchart.
+
+## Step 3: Creating margins for my barchart
+I quickly found out that if my chart doesn't have any margins for my axes, they won't show up since there isn't any space for the labels. I can create space by using margins on my canvas. I do this first to create a `<g>` tag with D3. Then I can give that group an attribute.
+
+![margin convention](img/margins.png)
+*https://observablehq.com/@mitvis/introduction-to-d3*
+
+
+To to show my axes correctly, I followed [the margin convention of ObservableHQ](https://observablehq.com/@d3/margin-convention). I declared an object globally and had my keys as the positions. Now I can use this object whenever I needed.
+
+```js
+const margin = {
+  top: 50,
+  left: 50,
+}
+```
+
+```js
+container = svg
+//making sure labels show by making use of margin
+.append('g')
+.attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+```
+## Step 4: Initialising the axes
+Now that there is a group tag, it was time to create the axes:
+
+```js
+function initAxes(container) {
+  //make the Y and X axis in this function. Run this function only once
+  container
+    .append('g')
+    .attr('class', 'xAxis')
+  container
+    .append('g')
+    .attr('class', 'yAxis')
+}
+```
+## Step 5: Rendering the bars
+So the axes are being created and the data has been fetched. The next step is to load the data into the chart. 
+
+I had **a lot of struggles** putting this datavisualisation in React. I won't tell in this wiki what was actually going on (and what weird stuff I tried) but it was something I never could've figured out myself. Shoutout to Suwi for helping me out! [If you're interested in how I fixed it, you can go to my React process here](https://github.com/sahitj001/frontend-applications/wiki/Process-React)
+
+My barchart is interactive: You can hover over the bars to see the exact capacity and you can also change from views. The datavis has to know how you do that so I made it that I can read the values of my dropdown bar.
+
+```js
+  useEffect(() => {
+    debugger;
+    if(data.length) {
+      // put the data I got from checkState() in draw. Then use it as argument in drawBars
+      const draw = checkState();
+      drawBars(container, draw, x, y)
+    }
+  }, [data, selectedChoice])
+
+    function initScales(data) {
+    // set domain equal to number of provinces and also make sure there is padding inbetween bars
+    x.domain(data.map(province => province.key))
+    x.padding(0.2)
+    // set domain equal to the parking capacity 
+    y.domain([0, d3.max(data.map(capacity => capacity.value))])
+
+    x.rangeRound([0, sizes.width])
+    y.rangeRound([sizes.height, 0])
+  }
+
+ function checkState() {
+    //when the state of the dropdown changes, the bar will render something different
+    let drawFunction;
+    if (selectedChoice === 'total') {
+      drawFunction = totalPerProvince;
+    }
+    if (selectedChoice === 'average') {
+      drawFunction = averagePerProvince;
+    }
+    if (selectedChoice === 'max') {
+      drawFunction = highestPerProvince;
+    }
+    initScales(drawFunction());
+    return drawFunction;
+  }
+
+  function drawBars(container, data, x, y) {
+  const theBars = container
+    .selectAll('.bar')
+    .data(data)
+
+  theBars.enter()
+    .append('rect')
+    .attr("fill", "white")
+    .attr('class', 'bar')
+    .attr('x', d => x(d.key))
+    .attr('y', d => y(d.value))
+    .attr('width', x.bandwidth())
+    .attr('height', d => sizes.height - y(d.value))
+    .on('mouseover', handleMouseOver)
+    .on('mouseout', handleMouseOut)
+}
+```
+
+It all starts with `checkState()`: Based on the value of the dropdown, we render a different view. In this code I made use of a dynamic variable within `checkState()`, it is `drawFunction`. This made it really simple for me to switch between chart views. What basically happens is that every time the value in the dropdown changes, `drawFunction` is loaded with a different function. 
+
+```js
 function totalPerProvince() {
     //calculate the total capacity per province
-    const total = d3collection.nest().key(function (d) {
+    const total = d3collection.nest().key(function (d) { //with .key you create for each unique element a key, so we should get 12 provinces
         return d.province
       })
-      .rollup(function (d) {
-        return d3.sum(d, function (y) {
+      .rollup(function (d) { //with .rollup you take all the individual values in each key
+        return d3.sum(d, function (y) { //and then sum them up
           return y.capacity
         })
-      }).entries(data)
-      .sort((a, b) => d3.descending(a.value, b.value))
+      }).entries(data) //the data we are using
+      .sort((a, b) => d3.descending(a.value, b.value)) //then sort data from high to low
 
     const theBars = svg.selectAll('.bar')
       .data(total)
+
     //updating the bars
     theBars
       .attr('x', d => x(d.key))
@@ -131,33 +277,78 @@ function totalPerProvince() {
       .attr('width', x.bandwidth())
       .attr('height', d => sizes.height - y(d.value))
 
-    //by updating the domain, you set up the scaling of your axes  
+    //update domains
     x.domain(total.map(province => province.key))
-    y.domain([0, d3.max(total.map(capacity => capacity.value))])  
+    y.domain([0, d3.max(total.map(capacity => capacity.value))])
 
     //update the axes
     svg.select('.xAxis')
       .call(d3.axisBottom(x))
       .attr('transform', 'translate(0,' + sizes.height + ')')
     svg.select('.yAxis')
-      .call(d3.axisLeft(y).ticks(10))
+      .call(d3.axisLeft(y)
+        .ticks(10))
 
-    theBars.exit()
-      .remove()
+```
 
-    return total
+
+`totalPerProvince()`, `averagePerProvince()` and `highestPerProvince()` transform the data that was fetched in the beginning. In this function I also directly update the bars. I don't need to make use of `.exit().remove()` because I always have the same amount of bars. However, the axes and bars have to be updated.
+
+```js
+ function checkState() {
+    //when the state of the dropdown changes, the bar will render something different
+    let drawFunction;
+    if (selectedChoice === 'total') {
+      drawFunction = totalPerProvince;
+    }
+    if (selectedChoice === 'average') {
+      drawFunction = averagePerProvince;
+    }
+    if (selectedChoice === 'max') {
+      drawFunction = highestPerProvince;
+    }
+    initScales(drawFunction());
+    return drawFunction;
+  }
+
+      function initScales(data) {
+    // set domain equal to number of provinces and also make sure there is padding inbetween bars
+    x.domain(data.map(province => province.key))
+    x.padding(0.2)
+    // set domain equal to the parking capacity 
+    y.domain([0, d3.max(data.map(capacity => capacity.value))])
+
+    x.rangeRound([0, sizes.width])
+    y.rangeRound([sizes.height, 0])
   }
 ```
 
-The other two provinces look almost the same, only the calculation of the data is different.
+We then initialise the X and Y axes with the returned value from `drawFunction`. After the initialization of these axes, `checkState()` will return the data of drawFunction.
 
-## Using Exit()
+```js
+  function drawBars(container, data, x, y) {
+  const theBars = container
+    .selectAll('.bar')
+    .data(data)
 
-With exit() you want to remove any unnessecary elements followed by using .remove(). I had some problems with exit() and will explain that below.
+  theBars.enter()
+    .append('rect')
+    .attr("fill", "white")
+    .attr('class', 'bar')
+    .attr('x', d => x(d.key))
+    .attr('y', d => y(d.value))
+    .attr('width', x.bandwidth())
+    .attr('height', d => sizes.height - y(d.value))
+    .on('mouseover', handleMouseOver)
+    .on('mouseout', handleMouseOut)
+}
+```
 
-### One big and small problem I could not solve
+At last we draw the bars of the visualization with `drawBars()`. It first enters all the data and with the information from `drawFunction`, it will update the bars, the axes and ticks.
 
-It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything. Aside from not deleting tags after updating, the dataviz works fine. I kind of got the exit() working but eventually I had problems with positioning the bars and axes. Since there was no margin for the dataviz, the Y-axis didn't display its ticks while it had them. I could get the axes eventually right, but I couldn't find a way to fix thi
+# One big and small problem I could not solve
+
+It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to.
 
 The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. After a lot of Googling I thought that I found that I could try to run useEffect once:
 
@@ -172,9 +363,13 @@ function MyComponent(props){
 
 By adding an empty array as dependency, useEffect will only run once when the component has mounted. When I put my console logs in my useEffect, I could see them on the console, but whenever I tried to call functions, I didn't see them activating.
 
-# Reflection
+During my resit I fixed these problems. I will explain them in my React process, since they are React related.
 
+# Reflection
 It was really hard for me to learn D3, the problem also was that I was behind with functional programming. I didn't have real data ready to use with D3. I could've played with fake data but in the end I needed the RDW dataset and focused more on getting the real data. I still have trouble trying to code something in D3 but now I have a general idea how it works. If I had more time I am sure I could have nailed the datavisualisation.
+
+# Reflection resit
+After having more time and help from the lecturers, I progressed way more than last year. I finally have a working dataviz and React app. I am really happy with the way how everything works together. I had no idea how to tackle the rerendering issue with React but fortunately one of the lecturers knew how to solve this problem. [More about React in my React process](https://github.com/sahitj001/frontend-applications/wiki/Process-React)
 
 ### Reference list
 
