@@ -2,7 +2,6 @@
 ### Table of contents
 
 - [📊Process D3](#process-d3)
-    - [Table of contents](#table-of-contents)
   - [What is D3?](#what-is-d3)
   - [SVG vs pixel-based pictures](#svg-vs-pixel-based-pictures)
   - [Selecting elements in the HTML with D3](#selecting-elements-in-the-html-with-d3)
@@ -10,22 +9,25 @@
 - [Making my barchart](#making-my-barchart)
   - [Step 1: Fetching my data from my Github gist.](#step-1-fetching-my-data-from-my-github-gist)
   - [Step 2: Setting up the barchart](#step-2-setting-up-the-barchart)
-    - [Declaring some variables](#declaring-some-variables)
-    - [scaleBand() and scaleLinear()](#scaleband-and-scalelinear)
-    - [Selecting my HTML tag with D3](#selecting-my-html-tag-with-d3)
   - [Step 3: Creating margins for my barchart](#step-3-creating-margins-for-my-barchart)
-  - [Step 4 Initialising the axes](#step-4-initialising-the-axes)
+  - [Step 4: Initialising the axes](#step-4-initialising-the-axes)
   - [Step 5: Rendering the bars](#step-5-rendering-the-bars)
 - [One big and small problem I could not solve](#one-big-and-small-problem-i-could-not-solve)
+  - [Fixing the problems](#fixing-the-problems)
 - [Reflection](#reflection)
 - [Reflection resit](#reflection-resit)
-    - [Reference list](#reference-list)
 
 ## What is D3?
 
 First of all, I want to shortly explain what D3 is:
 
 > D3.js is a JavaScript library for manipulating documents based on data. D3 helps you bring data to life using HTML, SVG, and CSS. D3’s emphasis on web standards gives you the full capabilities of modern browsers without tying yourself to a proprietary framework, combining powerful visualization components and a data-driven approach to DOM manipulation. (Bostock, n.d.)
+
+With D3, you can make various datavisualisations:
+
+![a lot of examples of what you can do with D3](img/charts.gif)
+
+D3 allows you to bind data to the Document Object Model (DOM). You can then apply a datavisualization to the document.
 
 ## SVG vs pixel-based pictures
 
@@ -350,20 +352,13 @@ At last we draw the bars of the visualization with `drawBars()`. It first enters
 
 It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to.
 
-The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. After a lot of Googling I thought that I found that I could try to run useEffect once:
+The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. 
 
-```jsx
-function MyComponent(props){
-    useEffect(()=>{
-        // do stuff here...
-    }, []) // <-- empty dependency array
-    return <div></div>
-}
-```
-
-By adding an empty array as dependency, useEffect will only run once when the component has mounted. When I put my console logs in my useEffect, I could see them on the console, but whenever I tried to call functions, I didn't see them activating.
+## Fixing the problems
 
 During my resit I fixed these problems. I will explain them in my React process, since they are React related.
+
+Another bug because of a rendering issue was that I couldn't use one of my event handlers. My mouseover event would give errors because my parking data wasn't rendered yet. Now that everything renders correctly, I can make use of the mouseover eventhandler without having any errors.
 
 # Reflection
 It was really hard for me to learn D3, the problem also was that I was behind with functional programming. I didn't have real data ready to use with D3. I could've played with fake data but in the end I needed the RDW dataset and focused more on getting the real data. I still have trouble trying to code something in D3 but now I have a general idea how it works. If I had more time I am sure I could have nailed the datavisualisation.
