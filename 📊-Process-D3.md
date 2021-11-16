@@ -344,17 +344,34 @@ At last we draw the bars of the visualization with `drawBars()`. It first enters
 
 With `useEffect` I can choose which functions have to run again after the dropdown has changed. This is important, because some variables shouldn't be rerendered. For example, you don't want to keep re-creating a container after every dropdown change. with `data` and `selectedChoice` as dependency, `useEffect` will only re run the code if one of those two variables change. For example, `useEffect` will run once at the start of the code since the data has been loaded in. When the user changes the dropdown value, `selectedChoice` will have another value and `useEffect` will run once again.
 
+# Peer feedback with Maylinn and Xtai
+On the 17th of November I had a peer review with Maylinn and Txai. They didn't have a lot to say about my wiki. When they took a look at my code, they noticed that there was a lot of uncommented code. The reason for this is that I have these were tries to fix the bugs I found in my code. I still have to document these bugs.
+
 # Bugs
 
-It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to.
+It took me weeks to finally come with the barchart I have now and was still stuck with the same problem: My barchart is updating, but is removing the bars, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to. What basically would happen is that the bars would be removed and rerendered in a new `<g>` with an empty `xAxis` and `yAxis` element.
 
-The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. 
+Another bug because of a rendering issue was that I couldn't use one of my event handlers.
 
-## Fixing the problems
+```
+function handleMouseOver(e, barValue) {
+  console.log("mouse over", e, barValue)
+  d3.select(this)
+
+    .transition()
+    .duration(200)
+    .attr("fill", "orange")
+
+    d3.select("#capacity").html(barValue.value)
+    d3.select("#province").html(barValue.key)
+}
+```
+
+The eventhandler would give errors whenever I gave them the `d3.select()` code. I had no idea why it didn't work.
+
+These problems were all tied to how React render. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. 
 
 During my resit I fixed these problems. I will explain them in my React process, since they are React related.
-
-Another bug because of a rendering issue was that I couldn't use one of my event handlers. My mouseover event would give errors because my parking data wasn't rendered yet. Now that everything renders correctly, I can make use of the mouseover eventhandler without having any errors.
 
 # Reflection
 It was really hard for me to learn D3, the problem also was that I was behind with functional programming. I didn't have real data ready to use with D3. I could've played with fake data but in the end I needed the RDW dataset and focused more on getting the real data. I still have trouble trying to code something in D3 but now I have a general idea how it works. If I had more time I am sure I could have nailed the datavisualisation.
