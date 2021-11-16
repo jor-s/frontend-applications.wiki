@@ -108,15 +108,14 @@ The first part of the second step is to declare variables I am going to use.
 
 ```js
 let svg 
-let container
 
 const x = d3.scaleBand()
 const y = d3.scaleLinear()
 ```
 
-I will be using svg and container globally. `x` and `y` are being declared as scaleBand and scaleLinear pure out of convenience, since they will literally be the x- and y-axis of my barchart.
+I will be using svg globally. `x` and `y` are being declared as scaleBand and scaleLinear pure out of convenience, since they will literally be the x- and y-axis of my barchart.
 
-The reason that I made use of `let`, is because I don't need to assign a value to the variable. That will happen later. If I would use a const, it will require an initialization value. I will be using this variable later on in the code but for now it will stay empty.
+The reason that I made use of `let`, is because I don't need to assign a value to the variable. That will happen later. If I would use a const, it would require an initialization value. I will be using this variable later on in the code but for now it will stay empty.
 
 ### scaleBand() and scaleLinear()
 > Band scales are convenient for charts with an ordinal or categorical dimension. -ObservableHQ
@@ -173,8 +172,10 @@ const margin = {
 ```
 
 ```js
-container = svg
+svg
 //making sure labels show by making use of margin
+.attr('width', 1000)
+.attr('height', 900)
 .append('g')
 .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 ```
@@ -205,7 +206,7 @@ My barchart is interactive: You can hover over the bars to see the exact capacit
     if(data.length) {
       // put the data I got from checkState() in draw. Then use it as argument in drawBars
       const draw = checkState();
-      drawBars(container, draw, x, y)
+      drawBars(svg, draw, x, y)
     }
   }, [data, selectedChoice])
 
