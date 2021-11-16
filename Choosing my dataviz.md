@@ -1,4 +1,4 @@
-# Choosing my dataviz
+# 📊 Choosing my dataviz
 
 My concept consists out of comparing 12 provinces to each other. I noticed during the transformation of my data that some views made it pretty hard to distinguish the capacity difference.
 
