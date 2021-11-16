@@ -1,1 +1,1 @@
-Hi
+Welcome to the frontend-applications wiki. Here you'll find all the wiki articles of frontend-data and frontend-applications.
