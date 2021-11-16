@@ -148,9 +148,6 @@ In my HTML I created a SVG element with an id named `svg`. The way D3 works is t
 ```js
 //selecting the SVG tag in the HTML
 svg = d3.select('#svg')
-//give the container a width and height
-.attr('width', 1000)
-.attr('height', 900);
 ```
 
 I immediately give it a width and height so that I can create some space for my barchart.
@@ -174,6 +171,7 @@ const margin = {
 ```js
 svg
 //making sure labels show by making use of margin
+//give the container a width and height
 .attr('width', 1000)
 .attr('height', 900)
 .append('g')
