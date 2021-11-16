@@ -29,6 +29,10 @@ With D3, you can make various datavisualisations:
 
 D3 allows you to bind data to the Document Object Model (DOM). You can then apply a datavisualization to the document.
 
+One very very noticeable thing about D3 is that it makes use of the web's current standards: HTML, SVG and CSS. You don't have to relearn a new way to code. If browsers would introduce new features, you could implement them immediately into your dataviz.
+
+Another strong feature of D3 is that you can debug in-browser with the element-inspector. You have instant feedback on how you manipulate your DOM.
+
 ## SVG vs pixel-based pictures
 
 With D3, you can visualize data in any way you want. You feed it data and it is your choice how you want to make your dataviz. The biggest upside of using D3 is that it renders elements in the form of SVG. 
@@ -40,7 +44,6 @@ If you want to make charts and graphs, the best way is to make use of SVG's. D3 
 ![SVG vs pixel-based image](img/svg-vs-png.png)
 
 One downside of using SVG's is that they use CPU power to calculate the scaling of their image. If you make use of a lot of SVG's it might slow down your PC when you are resizing them.
-
 
 ## Selecting elements in the HTML with D3
 
@@ -59,20 +62,55 @@ With D3 you can do this in a quicker and more readable way.
 ```js
 d3.selectAll("p").style("color", "blue");
 ```
-The nice thing of this is that you are able to chain your functions. This complements a more readable line of code.
+The nice thing of this is that you are able to chain your functions. This complements a more readable line of code. If you've already noticed, you are also able to style the elements via the code. You can style both with code and CSS although I think it is better to style with CSS.
 
-# Enter(), update(), exit()
+## Enter(), update(), exit()
 
-D3 works in a pattern. Enter() phase, then the update phase and at last the exit().
+### enter()
 
-When you select the data you want to use, you set up the connection between the data and visual domain.
-
-TODO:FIX BASIC EXPLANATION FOR ENTER UPDATE AND EXIT
+D3 works in a pattern. Enter() phase, then the update phase and at last the exit(). Here is a viual representation of how D3 works.
 
 ![Enter, update and exit pattern in a photo](img/working-d3.png)
 *https://observablehq.com/@mitvis/introduction-to-d3*
 
-different.
+In the `enter()` phase, you create new nodes for incoming data.
+
+```js
+// example from d3js.org
+d3.select("body")
+  .selectAll("p")
+  .data([4, 8, 15, 16, 23, 42])
+  .enter().append("p")
+    .text(function(d) { return "I’m number " + d + "!"; });
+```
+
+If you currently make use of fewer nodes than that there is data, D3 will go into the `enter()` selection. 
+### update()
+
+When you want to update your data, you first have to select all the elements you want to update. You then use `.data()` to feed the data to the elements. Like I earlier said, is that if you have fewer nodes than needed, D3 will go into `enter()` and append as many elements as needed.
+
+```js
+// example from d3js.org
+// Update…
+var p = d3.select("body")
+  .selectAll("p")
+  .data([4, 8, 15, 16, 23, 42])
+    .text(function(d) { return d; });
+
+// Enter…
+p.enter().append("p")
+    .text(function(d) { return d; });
+```
+
+### exit()
+
+After you have updated your dataviz, the next step is to remove any unneeded nodes. You do this by going into the `exit()` phase followed by chaining `.remove()`.
+
+```js
+// example from d3js.org
+// Exit…
+p.exit().remove();
+```
 # Making my barchart
 
 ## Step 1: Fetching my data from my Github gist.
