@@ -1,4 +1,4 @@
-# Getting the correct data
+# ⌨️ Getting the correct data
 
 Throughout the weeks, the Tech students and lecturers found where to find all unique ID's of the garages. This meant that you eventually could pull all the garages from the API.
 
