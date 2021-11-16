@@ -101,6 +101,45 @@ useEffect(() => {
 })
 ```
 
+```js
+function totalPerProvince() {
+    //calculate the total capacity per province
+    const total = d3collection.nest().key(function (d) { //with .key you create for each unique element a key, so we should get 12 provinces
+        return d.province
+      })
+      .rollup(function (d) { //with .rollup you take all the individual values in each key
+        return d3.sum(d, function (y) { //and then sum them up
+          return y.capacity
+        })
+      }).entries(data) //the data we are using
+      .sort((a, b) => d3.descending(a.value, b.value)) //then sort data from high to low
+
+    const theBars = svg.selectAll('.bar')
+      .data(total)
+
+    //updating the bars
+    theBars
+      .attr('x', d => x(d.key))
+      .attr('y', d => y(d.value))
+      .attr('width', x.bandwidth())
+      .attr('height', d => sizes.height - y(d.value))
+
+    //update domains
+    x.domain(total.map(province => province.key))
+    y.domain([0, d3.max(total.map(capacity => capacity.value))])
+
+    //update the axes
+    svg.select('.xAxis')
+      .call(d3.axisBottom(x))
+      .attr('transform', 'translate(0,' + sizes.height + ')')
+    svg.select('.yAxis')
+      .call(d3.axisLeft(y)
+        .ticks(10))
+
+```
+
+`totalPerProvince()`, `averagePerProvince()` and `highestPerProvince()` transform the data that was fetched. In this function I also directly update the bars. I don't need to make use of `.exit().remove()`, because I always have the same amount of bars. However, the axes and bars have to be updated.
+
 ## Step 2: Setting up the barchart
 
 ### Declaring some variables
@@ -158,7 +197,6 @@ I quickly found out that if my chart doesn't have any margins for my axes, they 
 ![margin convention](img/margins.png)
 *https://observablehq.com/@mitvis/introduction-to-d3*
 
-
 To to show my axes correctly, I followed [the margin convention of ObservableHQ](https://observablehq.com/@d3/margin-convention). I declared an object globally and had my keys as the positions. Now I can use this object whenever I needed.
 
 ```js
@@ -177,12 +215,12 @@ svg
 .append('g')
 .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 ```
-## Step 4: Initialising the axes
-Now that there is a group tag, it was time to create the axes:
+## Step 4: Setting up the axes
+Now that we got a margin and a container where we can work in, we have to create the groups where the X and Y axis will exist in. This code will only have to run once.
 
 ```js
 function initAxes(container) {
-  //make the Y and X axis in this function. Run this function only once
+  //make the Y and X axis in this function. Wanted to have this function run only once but couldn't find a way how to.
   container
     .append('g')
     .attr('class', 'xAxis')
@@ -191,8 +229,9 @@ function initAxes(container) {
     .attr('class', 'yAxis')
 }
 ```
+
 ## Step 5: Rendering the bars
-So the axes are being created and the data has been fetched. The next step is to load the data into the chart. 
+The next step is to render the chart. 
 
 I had **a lot of struggles** putting this datavisualisation in React. I won't tell in this wiki what was actually going on (and what weird stuff I tried) but it was something I never could've figured out myself. Shoutout to Suwi for helping me out! [If you're interested in how I fixed it, you can go to my React process here](https://github.com/sahitj001/frontend-applications/wiki/Process-React)
 
@@ -234,66 +273,9 @@ My barchart is interactive: You can hover over the bars to see the exact capacit
     initScales(drawFunction());
     return drawFunction;
   }
-
-  function drawBars(container, data, x, y) {
-  const theBars = container
-    .selectAll('.bar')
-    .data(data)
-
-  theBars.enter()
-    .append('rect')
-    .attr("fill", "white")
-    .attr('class', 'bar')
-    .attr('x', d => x(d.key))
-    .attr('y', d => y(d.value))
-    .attr('width', x.bandwidth())
-    .attr('height', d => sizes.height - y(d.value))
-    .on('mouseover', handleMouseOver)
-    .on('mouseout', handleMouseOut)
-}
 ```
 
-It all starts with `checkState()`: Based on the value of the dropdown, we render a different view. In this code I made use of a dynamic variable within `checkState()`, it is `drawFunction`. This made it really simple for me to switch between chart views. What basically happens is that every time the value in the dropdown changes, `drawFunction` is loaded with a different function. 
-
-```js
-function totalPerProvince() {
-    //calculate the total capacity per province
-    const total = d3collection.nest().key(function (d) { //with .key you create for each unique element a key, so we should get 12 provinces
-        return d.province
-      })
-      .rollup(function (d) { //with .rollup you take all the individual values in each key
-        return d3.sum(d, function (y) { //and then sum them up
-          return y.capacity
-        })
-      }).entries(data) //the data we are using
-      .sort((a, b) => d3.descending(a.value, b.value)) //then sort data from high to low
-
-    const theBars = svg.selectAll('.bar')
-      .data(total)
-
-    //updating the bars
-    theBars
-      .attr('x', d => x(d.key))
-      .attr('y', d => y(d.value))
-      .attr('width', x.bandwidth())
-      .attr('height', d => sizes.height - y(d.value))
-
-    //update domains
-    x.domain(total.map(province => province.key))
-    y.domain([0, d3.max(total.map(capacity => capacity.value))])
-
-    //update the axes
-    svg.select('.xAxis')
-      .call(d3.axisBottom(x))
-      .attr('transform', 'translate(0,' + sizes.height + ')')
-    svg.select('.yAxis')
-      .call(d3.axisLeft(y)
-        .ticks(10))
-
-```
-
-
-`totalPerProvince()`, `averagePerProvince()` and `highestPerProvince()` transform the data that was fetched in the beginning. In this function I also directly update the bars. I don't need to make use of `.exit().remove()` because I always have the same amount of bars. However, the axes and bars have to be updated.
+It all starts with `checkState()`: Based on the value of the dropdown, we render a different view. In this code I made use of a dynamic variable within `checkState()`, that is `drawFunction`. This made it really simple for me to switch between chart views. What basically happens is that every time the value in the dropdown changes, `drawFunction` is loaded with a different function that transforms the data into a correct view. 
 
 ```js
  function checkState() {
@@ -324,7 +306,7 @@ function totalPerProvince() {
   }
 ```
 
-We then initialise the X and Y axes with the returned value from `drawFunction`. After the initialization of these axes, `checkState()` will return the data of drawFunction.
+When a function has been loaded into `drawFunction`, we then want to initialise the scales of the chart by doing the following: `initScales(drawFunction());`. This creates the X and Y axis with the transformed data. We then return `drawFunction` so that we can use that data where we will draw the actual bars.
 
 ```js
   function drawBars(container, data, x, y) {
@@ -347,7 +329,21 @@ We then initialise the X and Y axes with the returned value from `drawFunction`.
 
 At last we draw the bars of the visualization with `drawBars()`. It first enters all the data and with the information from `drawFunction`, it will update the bars, the axes and ticks.
 
-# One big and small problem I could not solve
+## Step 6: Keeping the code running without bugs
+
+```js
+  useEffect(() => {
+    if(data.length) {
+      // put the data I got from checkState() in draw. Then use it as argument in drawBars
+      const draw = checkState();
+      drawBars(svg, draw, x, y)
+    }
+  }, [data, selectedChoice])
+```
+
+With `useEffect` I can choose which functions have to run again after the dropdown has changed. This is important, because some variables shouldn't be rerendered. For example, you don't want to keep re-creating a container after every dropdown change. with `data` and `selectedChoice` as dependency, `useEffect` will only re run the code if one of those two variables change. For example, `useEffect` will run once at the start of the code since the data has been loaded in. When the user changes the dropdown value, `selectedChoice` will have another value and `useEffect` will run once again.
+
+# Bugs
 
 It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to.
 
