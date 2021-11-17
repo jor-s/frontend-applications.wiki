@@ -175,9 +175,8 @@ See this example from [ObservableHQ](https://observablehq.com/@d3/d3-scaleband):
 ![scaleband example](img/scaleband.png)
 
 ```js
-//I'm using rangeRound, because I want whole parking garages, not 0.5 garage.
-    x.rangeRound([0, sizes.width])
-    y.rangeRound([sizes.height, 0])
+    x.range([0, sizes.width])
+    y.range([sizes.height, 0])
 ```
 
 The coordinates in the Y axis are flipped, because we render the datavis in a SVG. This means that the coordinates are flipped and that the you set the max value at the start of your range. The data will flip automatically when rendering the datavis.
@@ -255,8 +254,8 @@ My barchart is interactive: You can hover over the bars to see the exact capacit
     // set domain equal to the parking capacity 
     y.domain([0, d3.max(data.map(capacity => capacity.value))])
 
-    x.rangeRound([0, sizes.width])
-    y.rangeRound([sizes.height, 0])
+    x.range([0, sizes.width])
+    y.range([sizes.height, 0])
   }
 
  function checkState() {
@@ -302,8 +301,8 @@ It all starts with `checkState()`: Based on the value of the dropdown, we render
     // set domain equal to the parking capacity 
     y.domain([0, d3.max(data.map(capacity => capacity.value))])
 
-    x.rangeRound([0, sizes.width])
-    y.rangeRound([sizes.height, 0])
+    x.range([0, sizes.width])
+    y.range([sizes.height, 0])
   }
 ```
 
