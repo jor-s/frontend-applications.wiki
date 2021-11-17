@@ -1,1 +1,1 @@
-Jordy Sahit | Frontend-applications | Wiki of Frontend-data and Frontend-applications
+Jordy Sahit | Wiki of Frontend-data and Frontend-applications | Lecturers: Vincent Vijn, Robert Spier and Suwigya Rathore
