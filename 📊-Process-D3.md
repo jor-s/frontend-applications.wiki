@@ -344,17 +344,74 @@ At last we draw the bars of the visualization with `drawBars()`. It first enters
 
 With `useEffect` I can choose which functions have to run again after the dropdown has changed. This is important, because some variables shouldn't be rerendered. For example, you don't want to keep re-creating a container after every dropdown change. with `data` and `selectedChoice` as dependency, `useEffect` will only re run the code if one of those two variables change. For example, `useEffect` will run once at the start of the code since the data has been loaded in. When the user changes the dropdown value, `selectedChoice` will have another value and `useEffect` will run once again.
 
+## So... How does the bar actually update?
+
+To check how the barchart updates, I learned something handy from Suwi: `debugger`. The way my code is complex so I had to wrap my head around the code to understand what it sometimes was doing.
+
+```js
+function drawBars(container, data, x, y) {
+  // time to debug!
+  debugger;
+  const theBars = container
+    .selectAll('.bar')
+    .data(data)
+    console.log('ENTERING', theBars)
+  theBars.enter()
+    .append('rect')
+    .attr("fill", "white")
+    .attr('class', 'bar')
+    .attr('x', d => x(d.key))
+    .attr('y', d => y(d.value))
+    .attr('width', x.bandwidth())
+    .attr('height', d => sizes.height - y(d.value))
+    .on('mouseover', handleMouseOver)
+    .on('mouseout', handleMouseOut)
+    console.log('ENTER DONE')
+}
+```
+
+![Debug time](img/enter-first-time.png)
+
+When you take a closer look, you see that when the **data loads for the first time** there will be data put in `enter()`. This is important to know, because now we know that enter creates the bars. We don't want to recreate any more bars. The goal is to only update them.
+
+By changing the value of the dropdown we go through `drawBars()` once again. In this case we want to update the bars. Via de `data` parameter of `drawBars()`, we can update the bars.
+
+Then this interesting piece happens:
+
+![update the bars!](img/update-bars.png)
+
+We can now visually see that the `enter()` array is empty, which means it won't create any more bars. Instead, it will update the bars which was really nice to see!
+
+It was quite a headache to figure out what *exactly* was going on, but after some debugging and tips from Suwi I got it figured out.
+
 # Bugs
 
-It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing anything, but not in the correct way. React works in a way that if something changes on the page, everything re-renders. I had to fix this but had no way how to.
+It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing the bars correctly. It removes the bars but then puts the updated ones in a new `<g>`. 
 
-The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. 
+Another bug I found was the xAxis and yAxis kept being created. They always were empty xAxis and yAxis. The only axes that were populated, were the ones that rendered for the first time. 
 
-## Fixing the bugs
+My third bug was a problem with my eventhandlers. 
 
-During my resit I fixed these problems. I will explain them in my React process, since they are React related.
+```js
+// hover over element to see data about the bar
+function handleMouseOver(e, barValue) {
+  console.log("mouse over", e, barValue)
+  d3.select(this)
 
-Another bug because of a rendering issue was that I couldn't use one of my event handlers. My mouseover event would give errors because my parking data wasn't rendered yet. Now that everything renders correctly, I can make use of the mouseover eventhandler without having any errors.
+    .transition()
+    .duration(200)
+    .attr("fill", "orange")
+
+    d3.select("#capacity").html(barValue.value)
+    d3.select("#province").html(barValue.key)
+}
+```
+
+Somehow, my website wouldn't build if I used `d3.select` in my eventhandler if I wanted to hover over a bar. But if my mouse would leave the bar, it would be fine rendering the data of the bar. It was very strange but I think it had to do with some rendering issues as well.
+
+All the bugs above were related to some rendering issues. I talked with Suwi about my barchart and it looked fine, we only had to make some adjustments to have the barchart work correctly on React.
+
+In my React process I will explain more in detail of what exactly happened.
 
 # Reflection
 It was really hard for me to learn D3, the problem also was that I was behind with functional programming. I didn't have real data ready to use with D3. I could've played with fake data but in the end I needed the RDW dataset and focused more on getting the real data. I still have trouble trying to code something in D3 but now I have a general idea how it works. If I had more time I am sure I could have nailed the datavisualisation.
