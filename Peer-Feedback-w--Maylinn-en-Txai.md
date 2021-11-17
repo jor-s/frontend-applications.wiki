@@ -1,1 +1,0 @@
-Today I had a peer review with Maylinn and Txai. They found my barchart nice looking. They didn't have a lot to say about my wiki, but they noticed that there was a lot of uncommented code. The reason for this is that I have a lot of tries before I got my code working.
