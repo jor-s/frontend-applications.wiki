@@ -350,7 +350,7 @@ It took me weeks to finally come with the barchart I have now and I am still stu
 
 The smaller bug I found was the xAxis and yAxis kept being created. I think this problem is because of how React works. Whenever something changes on the page, the whole code runs again. I didn't know a way to run my code for setting up the axes once. 
 
-## Fixing the problems
+## Fixing the bugs
 
 During my resit I fixed these problems. I will explain them in my React process, since they are React related.
 
