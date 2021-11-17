@@ -13,8 +13,8 @@
   - [Step 4: Setting up the axes](#step-4-setting-up-the-axes)
   - [Step 5: Rendering the bars](#step-5-rendering-the-bars)
   - [Step 6: Keeping the code running without bugs](#step-6-keeping-the-code-running-without-bugs)
-- [Bugs](#bugs)
-  - [Fixing the problems](#fixing-the-problems)
+  - [So... How does the bar actually update?](#so-how-does-the-bar-actually-update)
+- [Bugs :(](#bugs)
 - [Reflection](#reflection)
 - [Reflection resit](#reflection-resit)
 
@@ -384,7 +384,13 @@ We can now visually see that the `enter()` array is empty, which means it won't 
 
 It was quite a headache to figure out what *exactly* was going on, but after some debugging and tips from Suwi I got it figured out.
 
-# Bugs
+# Bugs :(
+
+  ![Me trying to fix bugs](https://c.tenor.com/hu4sl_5rDXcAAAAC/cat-catcry.gif)
+
+  *me trying to fix the bugs*
+  
+  ---
 
 It took me weeks to finally come with the barchart I have now and I am still stuck with the same problem: My barchart is updating, but isn't removing the bars correctly. It removes the bars but then puts the updated ones in a new `<g>`. 
 
