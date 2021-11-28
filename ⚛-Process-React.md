@@ -1,14 +1,16 @@
 # Process React
 
+### Table of contents
+
 # Why did I choose React?
 
-I read so many articles about React but I had no idea what it exactly was and heard so many people talking about it. I got really interested in it and wanted to build something for myself in React. I quickly realized that this was a lot of work and had no idea where to start. When Laurens told us that we could make use of React during this project I wanted to try it out once more.
+I read so many articles about React but I had no idea what it exactly was and heard so many people talking about it. I quickly got very interested in this framework and wanted to build something for myself in React. I quickly realized that this was a lot of work and had no idea where to start. 
 
 ## React vs Vue
 
 - Background
 
-React firstly created to support the needs of Facebook. They currently maintain React. The fact that React is being used by big companies shows that this framework has a long future ahead. There most likely will be long-term support for it.
+React was firstly created to support the needs of Facebook. They currently maintain React. The fact that React is being used by big companies shows that this framework has a long future ahead. There most likely will be long-term support for it.
 
 Vue was built by one developer. From the beginning that the developer started working on Vue, the project was completely open-source. 
 
@@ -24,9 +26,11 @@ I have used Vue in my team project and I noticed that you can put all the styles
 
 # Process React
 
-## Learning some things
+Since I wasn't able to get my bundle working properly on pure javascript, I instantly switched over to coding my dataviz in React. I will go step by step how I achieved this.
 
-As a complete beginner with component based frameworks, the first thing I had to get used to, was naming my files starting with a capital letter. React doesn't accept files that don't start with a capital letter. The reason for this is that if a component name isn't named with a capital letter, it will be treated like a built-in element such as a <div>.
+## A couple of other things I learned during the course 
+
+As a complete beginner with component based frameworks, the first thing I had to get used to, was naming my files starting with a capital letter. React doesn't accept files that don't start with a capital letter when you want to use them as a component. An example could be `<Barchart/>`. The reason for this is that if a component name isn't named with a capital letter, it will be treated like a built-in element such as a `<div>`.
 
 I also realized that if I import a .css file into a component and something in that file selects a selector, this style will be applied for all components linked to this one. For example, let's say:
 
@@ -38,7 +42,82 @@ color:green;
 
 Now all my p's will be green even the ones the components that didn't have the .css files imported to.
 
-### States
+I noticed that in Vue, I didn't have this problem. The CSS written was limited to the component it was in. 
+
+## Step 1: Fetching the data
+For this assignment it is essential to fetch the data from an external source. I put the data I got from functional programming in a [github gist](https://gist.github.com/sahitj001/26850a99179af9f089a879f00cc7daad). 
+
+```json
+{
+  // a json object
+  "name":"P+R Station Appingedam (Appingedam)",
+  "id":"fc749565-1fe9-42f0-920a-3b4e718d62f9",
+  "province":"Groningen",
+  "capacity":22
+}
+```
+
+I then started to write some code to fetch my data.
+
+### Learning about Hooks
+Through the lectures I learned about Hooks. You got a variety of hooks. There are two types of components in React: Functional and Class components. Class components are Javascript classes that extend from `React.Component`. These have state and lifecycle methods.
+
+```
+// example from https://blog.logrocket.com/a-guide-to-usestate-in-react-ecb9952e406c/
+
+class Message extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      message: ‘’    
+    };
+  }
+
+  componentDidMount() {
+    /* ... */
+  }
+
+  render() {
+    return <div>{this.state.message}</div>;
+  }
+}
+```
+
+I won't be making use of Class components, but of Functional components. I felt more comfortable coding in Functional components.
+
+> Functional components are functions that just accept arguments as the properties of the component and return valid JSX -Esteban Herrera
+
+```js
+// example from https://blog.logrocket.com/a-guide-to-usestate-in-react-ecb9952e406c/
+
+function Message(props) {
+  return <div>{props.message}</div>
+}
+// Or as an arrow function
+const Message = (props) =>  <div>{props.message}</div>
+```
+
+There are no state or lifecycle methods in Functional components, but you can make use of Hooks.
+
+> React Hooks are functions that add state variables to functional components and instrument the lifecycle methods of classes. They tend to start with `use`. -Esteban Herrera
+
+
+
+```js
+  const getData = async () => {
+    try {
+      const data = await d3.json(url)
+      setData(data)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+  getData()
+```
+
+
+
+### Learning about useStates
 
 I learned how to use states. When I set up a state in the headcomponent, I can give this as a prop to the other components linked to this one. I wanted to experiment with states so I set my dropdown-box and data in a state.
 
