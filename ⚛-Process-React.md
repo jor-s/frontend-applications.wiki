@@ -221,6 +221,7 @@ I then started to write some code to fetch my data:
   }
   getData()
 ```
+## Step 2: Pushing the data to my components
 
 ### Learning about Hooks
 Through the lectures I learned about Hooks. You got a variety of hooks. There are two types of components in React: Functional and Class components. Class components are Javascript classes that extend from `React.Component`. These have state and lifecycle methods.
@@ -303,7 +304,6 @@ useEffect(() => {
 }, [])
 ```
 
-## Step 2: Pushing the data to my components
 
 Now that I set up my dropdown and fetched my data, the next step is to send all the information to the component that is going to use it:
 
