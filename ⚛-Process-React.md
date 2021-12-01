@@ -546,10 +546,14 @@ King, J. (2019, October 11). React onChange Events (With Examples). Upmostly. [h
 
 Nowak, M. (2020, July 6). Vue vs React in 2021: Which Framework to Choose and When. Monterail. [https://www.monterail.com/blog/vue-vs-react-2020](https://www.monterail.com/blog/vue-vs-react-2020)
 
-Herrera, E. (2021, 8 januari). useState in React: A complete guide. LogRocket Blog. Geraadpleegd op 29 november 2021, van https://blog.logrocket.com/a-guide-to-usestate-in-react-ecb9952e406c/#whatdoesthereactusestatehookdo
+Herrera, E. (2021, 8 januari). useState in React: A complete guide. LogRocket Blog. Retrieved 29 november 2021, from https://blog.logrocket.com/a-guide-to-usestate-in-react-ecb9952e406c/#whatdoesthereactusestatehookdo
 
 Au-Yeung, J. (2021, June 22). How to Call a Function with React useEffect Only Once When the Component Mounts? Medium. Retrieved November 29, 2021, from https://javascript.plainenglish.io/how-to-call-a-function-with-react-useeffect-only-once-when-the-component-mounts-7f6ed5191553
 
 Stackoverflow. (2011, April 12). How can I check if an element exists in the visible DOM? Retrieved November 29, 2021, from https://stackoverflow.com/questions/5629684/how-can-i-check-if-an-element-exists-in-the-visible-dom
 
 Petri, H. (2020, April 29). How to store a function with the useState hook in React. Medium. Retrieved November 29, 2021, from https://medium.com/swlh/how-to-store-a-function-with-the-usestate-hook-in-react-8a88dd4eede1
+
+Copes, F. (2018, October 17). How to wait for the DOM ready event in plain JavaScript. Flavio Copes. Retrieved December 1, 2021, from https://flaviocopes.com/dom-ready/
+
+[Observable HQ](https://observablehq.com/) is an honorable mention. if I needed to know something about D3, I would be able to find it there.
