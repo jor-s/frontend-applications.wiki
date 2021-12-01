@@ -1,1 +1,1 @@
-Jordy Sahit | Frontend-applications | Wiki of Frontend-data and Frontend-applications
+Jordy Sahit | Frontend-applications | Tech-Track Wiki
